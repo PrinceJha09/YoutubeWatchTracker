@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube WatchTracker",
+  "version": "1.0",
+  "description": "Tracks YouTube videos watched less than 90% and reminds after 24 hours.",
+  "permissions": [
+    "storage",
+    "notifications",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": ["*://www.youtube.com/*"],
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": {
+      "48": "assets/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/watch*"],
+      "js": ["src/contentScript.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [ "assets/icon128.png", "assets/icon48.png" ],
+      "matches": [ "<all_urls>" ]
+    }
+  ]
+}
